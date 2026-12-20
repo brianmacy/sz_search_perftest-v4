@@ -28,8 +28,15 @@ SENZING_THREADS_PER_PROCESS (default: based on whatever concurrent.futures.Threa
 ## Building/Running
 
 ### Docker
+The image starts from a plain Debian 13 base (`BASE_IMAGE`) and installs the
+`senzingsdk-runtime` package from the Senzing apt repository, pinned by
+`SENZING_VERSION`. It does not use a Senzing-published image; for production,
+point `BASE_IMAGE` at your own patched base. Installing the package means
+accepting the [Senzing EULA](https://senzing.com/end-user-license-agreement/),
+so the build needs `SENZING_ACCEPT_EULA`.
+
 ```
-docker build -t brian/sz_search_perftest .
+docker build --build-arg SENZING_ACCEPT_EULA=I_ACCEPT_THE_SENZING_EULA -t brian/sz_search_perftest .
 docker run --user $UID -v $PWD:/data -it -e SENZING_ENGINE_CONFIGURATION_JSON brian/sz_search_perftest /data/searches.json
 ```
 
